@@ -1,7 +1,35 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "local", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:local"], "port": 3000 },
-    { "name": "local-prod", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start:local"], "port": 3000 }
+    {
+      "name": "local",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:local"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "local-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start:local"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "supabase",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3001"
+      ],
+      "port": 3001
+    }
   ]
 }
