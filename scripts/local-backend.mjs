@@ -2,7 +2,7 @@
 // Истински Postgres (PGlite) с истинската миграция и роли, зад малка част от PostgREST.
 import { createServer } from "node:http";
 import { createHash, randomUUID } from "node:crypto";
-import { mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 
 export const LOCAL = {
@@ -29,7 +29,9 @@ export async function startBackend({ dataDir, port = LOCAL.port } = {}) {
     for (const f of readdirSync(dir).sort()) await db.exec(readFileSync(new URL(f, dir), "utf8"));
   }
 
-  const files = new Map();
+  // Качените снимки са във файл, за да преживеят рестарт.
+  const store = dataDir && `${dataDir}/uploads.json`;
+  const files = new Map(store && existsSync(store) ? JSON.parse(readFileSync(store, "utf8")) : []);
   const outbox = [];
   // Зарежда се предварително: заявка към db вътре в транзакция би чакала сама себе си.
   const types = {};
@@ -129,7 +131,7 @@ export async function startBackend({ dataDir, port = LOCAL.port } = {}) {
         const f = files.get(url.pathname);
         if (!f) return send(404, { error: "not found" });
         res.writeHead(200, { "content-type": f.type, ...cors });
-        return res.end(f.data);
+        return res.end(Buffer.from(f.data, "base64"));
       }
       if (/\/image\/(upload|destroy)$/.test(url.pathname)) {
         const form = await new Response(raw, { headers: { "content-type": req.headers["content-type"] } }).formData();
@@ -141,7 +143,8 @@ export async function startBackend({ dataDir, port = LOCAL.port } = {}) {
         const file = form.get("file");
         const id = `${p.folder ?? "x"}/${randomUUID()}`;
         const path = `/uploads/${id}`;
-        files.set(path, { type: file.type, data: Buffer.from(await file.arrayBuffer()) });
+        files.set(path, { type: file.type, data: Buffer.from(await file.arrayBuffer()).toString("base64") });
+        if (store) writeFileSync(store, JSON.stringify([...files]));
         return send(200, { public_id: id, secure_url: `http://localhost:${port}${path}`, width: 1200, height: 900 });
       }
       if (url.pathname === "/emails" && req.method === "POST") {

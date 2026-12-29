@@ -1,6 +1,6 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import type { Category } from "@/lib/types";
 import { SearchIcon } from "./icons";
 
@@ -10,6 +10,7 @@ export function ShopFilters({ categories, total }: { categories: Category[]; tot
   const router = useRouter();
   const [pending, start] = useTransition();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [more, setMore] = useState(false);
   const get = (k: string) => params.get(k) ?? "";
 
   const ref = useRef<HTMLFormElement>(null);
@@ -43,11 +44,12 @@ export function ShopFilters({ categories, total }: { categories: Category[]; tot
         </div>
       </fieldset>
       <div className="grid grid-cols-2 gap-3 md:flex md:items-end">
-        <label className="relative col-span-2 md:flex-1"><span className="sr-only">Търсене</span><span className="absolute left-4 top-1/2 -translate-y-1/2 text-mist"><SearchIcon /></span>
+        <div className="col-span-2 flex gap-3 md:flex-1"><label className="relative flex-1"><span className="sr-only">Търсене</span><span className="absolute left-4 top-1/2 -translate-y-1/2 text-mist"><SearchIcon /></span>
           <input type="search" name="q" defaultValue={get("q")} placeholder="Търси изделие" className="field pl-12" onChange={(e) => later(e.currentTarget.form!)} /></label>
-        <label className="md:w-32"><span className="mb-1 block text-sm text-mist">Цена от, €</span><input type="number" name="min" min="0" inputMode="numeric" defaultValue={get("min")} className="field" onChange={(e) => later(e.currentTarget.form!)} /></label>
-        <label className="md:w-32"><span className="mb-1 block text-sm text-mist">Цена до, €</span><input type="number" name="max" min="0" inputMode="numeric" defaultValue={get("max")} className="field" onChange={(e) => later(e.currentTarget.form!)} /></label>
-        <label className="col-span-2 md:w-52"><span className="mb-1 block text-sm text-mist">Подреди по</span>
+          <button type="button" className="btn btn-line px-5! md:hidden" aria-expanded={more} onClick={() => setMore(!more)}>Филтри</button></div>
+        <label className={`md:block md:w-32 ${more ? "" : "hidden"}`}><span className="mb-1 block text-sm text-mist">Цена от, €</span><input type="number" name="min" min="0" inputMode="numeric" defaultValue={get("min")} className="field" onChange={(e) => later(e.currentTarget.form!)} /></label>
+        <label className={`md:block md:w-32 ${more ? "" : "hidden"}`}><span className="mb-1 block text-sm text-mist">Цена до, €</span><input type="number" name="max" min="0" inputMode="numeric" defaultValue={get("max")} className="field" onChange={(e) => later(e.currentTarget.form!)} /></label>
+        <label className={`col-span-2 md:block md:w-52 ${more ? "" : "hidden"}`}><span className="mb-1 block text-sm text-mist">Подреди по</span>
           <select name="sort" defaultValue={get("sort")} className="field" onChange={(e) => apply(e.currentTarget.form!)}><option value="">Най-нови</option><option value="price">Цена, възходящо</option><option value="price-desc">Цена, низходящо</option><option value="name">Име</option></select></label>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">

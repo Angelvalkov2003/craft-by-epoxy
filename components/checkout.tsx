@@ -39,7 +39,7 @@ export function CheckoutForm() {
   useEffect(() => {
     if (result?.token) { clear(); router.replace(`/order/${result.token}?new=1`); return; }
     if (result?.refresh) refresh();
-    if (state?.error) alert.current?.focus();
+    if (state?.error) (document.querySelector<HTMLElement>("form.wrap [aria-invalid=true]") ?? alert.current)?.focus();
   }, [state, result, clear, refresh, router]);
 
   if (result?.token) return <p className="wrap py-32 text-center text-lg" role="status">Записахме поръчката. Отваряме я…</p>;

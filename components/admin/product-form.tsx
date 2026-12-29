@@ -38,7 +38,7 @@ export function ProductForm({ product: p, categories }: { product: Product | nul
     setUploadError("");
     const list = files.slice(0, 12 - images.length);
     setBusy((n) => n + list.length);
-    await Promise.all(list.map(async (file) => {
+    const done = await Promise.all(list.map(async (file): Promise<Img | null> => {
       try {
         const { blob, width, height } = await shrinkImage(file, 2000, 6e6);
         const { url, fields } = await getUploadSignature();
@@ -48,9 +48,10 @@ export function ProductForm({ product: p, categories }: { product: Product | nul
         const res = await fetch(url, { method: "POST", body: form });
         const json = await res.json();
         if (!res.ok) throw new Error(`„${file.name}“ не се качи: ${json.error?.message ?? res.status}`);
-        setImages((x) => [...x, { url: json.secure_url, public_id: json.public_id, alt: "", width, height }]);
-      } catch (e) { setUploadError((e as Error).message); } finally { setBusy((n) => n - 1); }
+        return { url: json.secure_url, public_id: json.public_id, alt: "", width, height };
+      } catch (e) { setUploadError((e as Error).message); return null; } finally { setBusy((n) => n - 1); }
     }));
+    setImages((x) => [...x, ...done.filter((i) => i !== null)]);
   }
   const move = (from: number, to: number) => setImages((x) => { if (to < 0 || to >= x.length) return x; const y = [...x]; y.splice(to, 0, ...y.splice(from, 1)); return y; });
   const setVar = (key: string, patch: Partial<Var>) => setVars((x) => x.map((v) => (v.key === key ? { ...v, ...patch } : v)));

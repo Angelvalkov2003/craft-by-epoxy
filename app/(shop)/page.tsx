@@ -17,8 +17,8 @@ const OCCASIONS = ["Рожден ден", "Сватба", "Кръщене", "Н�
 
 export default async function Home() {
   const [{ products, categories }, settings] = await Promise.all([getCatalog(), getSettings()]);
-  const featured = products.filter((p) => p.is_featured).slice(0, 6);
-  const [lead, ...others] = featured.length ? featured : products.slice(0, 6);
+  const featured = products.filter((p) => p.is_featured).slice(0, 5);
+  const [lead, ...others] = featured.length ? featured : products.slice(0, 5);
 
   return (
     <>
@@ -37,7 +37,7 @@ export default async function Home() {
           <div className="order-1 mx-auto w-[min(68vw,300px)] md:order-2 md:w-[min(34vw,430px)]">
             <div className="chrome rounded-[56%_44%_48%_52%/42%_54%_46%_58%] p-[5px] shadow-[0_30px_80px_#000c]">
               <div className="gloss relative aspect-[4/5] rounded-[inherit]">
-                <Image src="/images/chess2.jpeg" alt="Червени шахматни фигури от смола върху зелено-бяла дъска" fill preload quality={85} sizes="(min-width: 768px) 430px, 300px" className="object-cover" />
+                <Image src="/images/chess2.jpeg" alt="Червени шахматни фигури от смола върху зелено-бяла дъска" fill loading="eager" fetchPriority="high" quality={85} sizes="(min-width: 768px) 430px, 300px" className="object-cover" />
               </div>
             </div>
           </div>

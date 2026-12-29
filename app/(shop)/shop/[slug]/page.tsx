@@ -32,7 +32,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
     <div className="wrap pb-10 pt-6 md:pt-10">
       {!p.is_demo && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
       <nav aria-label="Път" className="mb-6 text-sm text-mist"><Link href="/shop" className="inline-block py-2 hover:text-frost">Магазин</Link>{p.category && <> / <Link href={`/shop?category=${p.category.slug}`} className="inline-block py-2 hover:text-frost">{p.category.name}</Link></>}</nav>
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-20">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-20">
         <Gallery images={p.images} name={p.name} slug={p.slug} />
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h1 className="text-3xl md:text-[2.75rem]">{p.name}</h1>

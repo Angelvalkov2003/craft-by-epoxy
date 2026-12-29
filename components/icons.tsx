@@ -25,7 +25,7 @@ export function Intro() {
             <path className="intro-wave" opacity=".45" d="M0 4q25-10 50 0t50 0 50 0 50 0v140H0Z" fill="#9fc1d3" />
             <path className="intro-wave" d="M0 10q25 10 50 0t50 0 50 0 50 0v140H0Z" fill="url(#intro-resin)" />
           </g>
-          <path d="M30 66c3-11 9-18 14-25" stroke="#fff" strokeOpacity=".6" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+          <path className="intro-rim" d="M30 66c3-11 9-18 14-25" stroke="#fff" strokeOpacity=".6" strokeWidth="3.5" strokeLinecap="round" fill="none" />
         </g>
         <path className="intro-rim" d={DROP} fill="none" stroke="url(#intro-chrome)" strokeWidth="2" />
       </svg>

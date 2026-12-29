@@ -17,7 +17,7 @@ export function Header({ announcement }: { announcement: string }) {
   return (
     <>
       {announcement && <p className="bg-deep px-5 py-2 text-center text-sm text-mist">{announcement}</p>}
-      <header className="sticky top-0 z-40 border-b border-line bg-ink/95" style={{ viewTransitionName: "site-header" }}>
+      <header className="sticky top-0 z-40 border-b border-line bg-ink" style={{ viewTransitionName: "site-header" }}>
         <div className="wrap flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3" aria-label="craft.by.epoxy, начало">
             <Image src="/images/logo.png" alt="" width={42} height={42} className="rounded-full" />
