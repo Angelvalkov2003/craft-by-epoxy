@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { env } from "./env";
+import { env, localBackend } from "./env";
 
 const COOKIE = "cbe_admin";
 const DAYS = 7;
@@ -22,7 +22,7 @@ export const passwordMatches = (input: string) => same(input, env("ADMIN_PASSWOR
 export async function startSession() {
   const exp = String(Date.now() + DAYS * 864e5);
   (await cookies()).set(COOKIE, `${exp}.${sign(exp)}`, {
-    httpOnly: true, secure: process.env.NODE_ENV === "production" && !!process.env.VERCEL, sameSite: "strict", path: "/", maxAge: DAYS * 86400,
+    httpOnly: true, secure: process.env.NODE_ENV === "production" && !localBackend, sameSite: "strict", path: "/", maxAge: DAYS * 86400,
   });
 }
 export const endSession = async () => (await cookies()).delete(COOKIE);
