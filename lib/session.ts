@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { env, localBackend } from "./env";
+import { env, localBackend, missingEnv } from "./env";
 
 const COOKIE = "cbe_admin";
 const DAYS = 7;
@@ -29,6 +29,7 @@ export const endSession = async () => (await cookies()).delete(COOKIE);
 
 export async function isAdmin() {
   const [exp, sig] = ((await cookies()).get(COOKIE)?.value ?? "").split(".");
+  if (missingEnv().length) return false; // без ключове никой не е вътре
   return !!exp && !!sig && same(sig, sign(exp)) && Number(exp) > Date.now();
 }
 

@@ -6,6 +6,10 @@ export function env(name: string): string {
   return value;
 }
 
+/** Без тези петте сайтът не може да тръгне. Връща само имената на липсващите, никога стойности. */
+export const missingEnv = () =>
+  ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SERVICE_ROLE_KEY", "ADMIN_PASSWORD", "ADMIN_SESSION_SECRET"].filter((n) => !process.env[n]);
+
 /** Само за `npm run dev:local`. Във Vercel винаги е изключено. */
 export const localBackend = process.env.VERCEL ? undefined : process.env.LOCAL_BACKEND_URL;
 

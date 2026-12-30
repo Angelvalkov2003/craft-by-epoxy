@@ -4,6 +4,7 @@ import { Login } from "@/components/admin/login";
 import { Confirm } from "@/components/admin/ui";
 import { OrderList } from "@/components/admin/order-list";
 import { availableOf, loadProducts } from "@/lib/catalog";
+import { missingEnv } from "@/lib/env";
 import { euro } from "@/lib/format";
 import { isAdmin } from "@/lib/session";
 import { adminDb, must } from "@/lib/supabase";
@@ -11,7 +12,7 @@ import type { Order } from "@/lib/types";
 
 type Stats = { new_orders: number; open_orders: number; new_inquiries: number; revenue_30d: number; orders_30d: number; email_errors: number; demo_rows: number };
 export default async function Admin() {
-  if (!(await isAdmin())) return <Login />;
+  if (!(await isAdmin())) return <Login missing={missingEnv()} />;
   const [s, { products }, latest] = await Promise.all([must<Stats>(adminDb().rpc("admin_stats")), loadProducts(adminDb()), must<Order[]>(adminDb().from("orders").select("*").order("created_at", { ascending: false }).limit(5))]);
   const low = products.filter((p) => p.is_active && !p.made_to_order && (p.variants.length ? p.variants.some((v) => v.stock <= 2) : availableOf(p) <= 2));
   const facts = [["Нови поръчки", s.new_orders, "/admin/orders?status=new"], ["В работа", s.open_orders, "/admin/orders"], ["Нови запитвания", s.new_inquiries, "/admin/inquiries"]] as const;
