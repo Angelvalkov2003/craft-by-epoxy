@@ -2,7 +2,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { CartProvider } from "@/components/cart";
 import { Header } from "@/components/header";
-import { InstagramIcon, Intro } from "@/components/icons";
+import { InstagramIcon } from "@/components/icons";
+import { Intro } from "@/components/intro";
 import { getCatalog, getSettings } from "@/lib/catalog";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {

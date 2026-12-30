@@ -48,7 +48,6 @@
   .link { color: var(--color-glow); text-underline-offset: 4px; }
   .link:hover { text-decoration: underline; }
   .panel { border: 1px solid var(--color-line); background: var(--color-pit); border-radius: 20px; }
-  .chrome { background: conic-gradient(from 210deg, #f2f8fb, #4a5661 18%, #d8e8ee 32%, #2a333c 48%, #9fc1d3 60%, #f2f8fb 72%, #3e4852 88%, #f2f8fb); }
   .prose-shop :is(h2) { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; }
   .prose-shop :is(p, ul) { margin: 0.75rem 0; color: #bccfd8; }
   .prose-shop ul { list-style: disc; padding-left: 1.25rem; }
@@ -75,19 +74,42 @@
 .skeleton { position: relative; overflow: hidden; background: var(--color-deep); border-radius: 18px; }
 .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(29 163 247 / 0.14), transparent); animation: shimmer 1.4s infinite; }
 
-/* Лоудинг: показва се само ако скриптът в <head> е сложил .intro. Скрива се сам, чрез CSS. */
+/* Лоудинг (components/intro.tsx): .intro го показва, .intro-go пуска сглобяването, когато картинките са готови. */
 .intro-stage { display: none; }
-.intro .intro-stage { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; animation: intro-end 0s 1.8s forwards; }
-.intro-bg { position: absolute; inset: 0; background: var(--color-ink); animation: fade-out 0.45s 1.3s ease-in both; }
-.intro-drop { position: relative; width: 132px; will-change: transform, opacity; animation: pour-out 0.62s 1.18s cubic-bezier(0.7, 0, 0.9, 0.5) both; }
-.intro-level { animation: level 1.15s cubic-bezier(0.45, 0.05, 0.3, 1) both; }
-.intro-wave { animation: wave 0.9s linear 2; }
-.intro-rim { animation: fade-out 0.2s 1.1s both; }
-@keyframes level { from { transform: translateY(122px); } to { transform: translateY(-14px); } }
-@keyframes wave { to { transform: translateX(-100px); } }
-@keyframes pour-out { 0% { transform: scale(1); opacity: 1; } 55% { opacity: 1; } 100% { transform: scale(26); opacity: 0; } }
+.intro .intro-stage { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; }
+.intro header img { visibility: hidden; } /* докато истинското лого лети към него */
+.intro-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #0a1420, var(--color-ink) 60%); }
+.intro-disc { position: relative; width: min(68vw, 52vh, 380px); aspect-ratio: 1; will-change: transform; }
+.intro-disc > *, .intro-hold, .intro-done { position: absolute; inset: 0; }
+.intro-shard { background: url("/images/logo-raw.webp") center / 100% 100%; opacity: 0; }
+.intro-seams, .intro-halo { opacity: 0; }
+.intro-halo { border-radius: 50%; box-shadow: 0 0 90px 10px #0873dbb0, 0 0 22px 2px #1da3f7; }
+.intro-round { border-radius: 50%; overflow: hidden; }
+/* Полирането е прозорец, който минава под ъгъл. Картинката вътре се движи обратно и стои на място. */
+.intro-polish { position: absolute; inset: -25%; overflow: hidden; transform: rotate(24deg) translateX(-101%); }
+.intro-hold { transform: translateX(101%); }
+.intro-done { inset: 16.667%; transform: rotate(-24deg); background: url("/images/logo-disc.webp") center / 100% 100%; }
+.intro-shine { position: absolute; inset: 0 0 0 auto; width: 16%; background: linear-gradient(90deg, transparent, #bfe6ff66 55%, #fff 96%); }
+.intro-ring { overflow: visible; transform: rotate(-90deg); }
+.intro-cut { stroke-dasharray: 1; animation: intro-cut 0.6s cubic-bezier(0.5, 0, 0.3, 1) both; }
+.intro-spark { transform-origin: 50px 50px; animation: intro-spark 0.6s cubic-bezier(0.5, 0, 0.3, 1) both, fade-out 0.2s 0.55s forwards; }
+.intro-go .intro-shard { animation: intro-shard 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.intro-go .intro-seams { animation: intro-seams 0.75s 0.6s both; }
+.intro-go .intro-polish { animation: intro-polish 0.62s 0.95s cubic-bezier(0.45, 0, 0.35, 1) both; }
+.intro-go .intro-hold { animation: intro-hold 0.62s 0.95s cubic-bezier(0.45, 0, 0.35, 1) both; }
+.intro-go .intro-ring { animation: fade-out 0.3s 1.2s both; }
+.intro-go .intro-halo { animation: intro-halo 0.8s 1.3s both; }
+.intro-go .intro-disc { animation: intro-fly 0.6s 1.7s cubic-bezier(0.6, 0, 0.2, 1) both; }
+.intro-go .intro-bg { animation: fade-out 0.45s 1.8s ease-out both; }
+@keyframes intro-cut { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes intro-spark { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes intro-shard { from { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.55); opacity: 0; } 45% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes intro-seams { 35% { opacity: 1; } }
+@keyframes intro-polish { to { transform: rotate(24deg) translateX(0); } }
+@keyframes intro-hold { to { transform: translateX(0); } }
+@keyframes intro-halo { 45% { opacity: 1; } }
+@keyframes intro-fly { to { transform: translate(var(--fly-x, 0), var(--fly-y, -40vh)) scale(var(--fly-s, 0.1)); } }
 @keyframes fade-out { to { opacity: 0; } }
-@keyframes intro-end { to { visibility: hidden; } }
 
 /* Преходи между страници */
 ::view-transition-group(.morph) { animation-duration: 480ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }

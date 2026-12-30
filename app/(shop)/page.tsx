@@ -25,20 +25,13 @@ export default async function Home() {
       <section className="relative isolate overflow-hidden">
         <ResinCanvas colors={["#03112b", "#0651a5", "#1da3f7"]} className="absolute inset-0 -z-20 h-full w-full" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#020305_2%,#020305d9_45%,#02030540)] md:bg-[linear-gradient(90deg,#020305_8%,#020305e0_42%,#02030500_78%)]" />
-        <div className="wrap grid items-center gap-10 pb-16 pt-10 md:min-h-[min(820px,calc(100svh-64px))] md:grid-cols-[1.25fr_1fr] md:py-14">
-          <div className="order-2 md:order-1">
-            <h1 className="text-[clamp(2.1rem,5.2vw,4.6rem)] font-light!">Излято на ръка от епоксидна смола</h1>
+        <div className="wrap flex min-h-[min(820px,calc(100svh-64px))] items-end pb-14 pt-40 md:items-center md:py-14">
+          <div>
+            <h1 className="max-w-[12ch] text-[clamp(2.3rem,6.4vw,5.9rem)] font-light!">Излято на ръка от епоксидна смола</h1>
             <p className="mt-6 max-w-md text-lg text-frost">Шахове, надписи, изделия за банята и маси. Избираш цвета, добавяш име или дата и подаръкът става само твой.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/shop" className="btn btn-main">Разгледай магазина</Link>
               <Link href="/custom" className="btn btn-line bg-ink/70">Поръчай по твоя идея</Link>
-            </div>
-          </div>
-          <div className="order-1 mx-auto w-[min(68vw,300px)] md:order-2 md:w-[min(34vw,430px)]">
-            <div className="chrome rounded-[56%_44%_48%_52%/42%_54%_46%_58%] p-[5px] shadow-[0_30px_80px_#000c]">
-              <div className="gloss relative aspect-[4/5] rounded-[inherit]">
-                <Image src="/images/chess2.jpeg" alt="Червени шахматни фигури от смола върху зелено-бяла дъска" fill loading="eager" fetchPriority="high" quality={85} sizes="(min-width: 768px) 430px, 300px" className="object-cover" />
-              </div>
             </div>
           </div>
         </div>

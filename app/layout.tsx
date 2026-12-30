@@ -14,8 +14,21 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#020305", colorScheme: "dark" };
 
-// Лоудингът е само при първо влизане в сесията, извън админа и без намалено движение.
-const intro = `try{if(!sessionStorage.getItem("cbe-intro")&&!location.pathname.startsWith("/admin")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("cbe-intro","1");document.documentElement.classList.add("intro")}}catch(e){}`;
+// Лоудингът е само при първо влизане в сесията, извън админа и без намалено движение. Докосване или клавиш го прескача.
+// Чака картинките му най-много 2,5 секунди, а накрая праща логото точно върху това в менюто.
+const intro = `(function(){try{
+if(sessionStorage.getItem("cbe-intro")||location.pathname.startsWith("/admin")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+sessionStorage.setItem("cbe-intro","1");
+var c=document.documentElement.classList,s=document.documentElement.style,on=0,off=0,t0=performance.now();
+function end(){if(off)return;off=1;c.remove("intro","intro-go");dispatchEvent(new Event("intro-end"))}
+function aim(){var l=document.querySelector("header img"),d=document.querySelector(".intro-disc");if(!l||!d)return;l=l.getBoundingClientRect();
+s.setProperty("--fly-x",l.left+l.width*.492-innerWidth/2+"px");s.setProperty("--fly-y",l.top+l.height*.477-innerHeight/2+"px");s.setProperty("--fly-s",l.width*.925/d.offsetWidth)}
+function go(){if(on||off)return;on=1;c.add("intro-go");setTimeout(aim,1550);setTimeout(end,2300)}
+c.add("intro");
+Promise.all(["raw","disc"].map(function(n){var i=new Image();i.src="/images/logo-"+n+".webp";return i.decode()})).then(function(){setTimeout(go,Math.max(0,380-(performance.now()-t0)))},end);
+setTimeout(function(){on||end()},2500);
+addEventListener("pointerdown",end,{once:true});addEventListener("keydown",end,{once:true});
+}catch(e){document.documentElement.classList.remove("intro")}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -6,7 +6,8 @@ const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 
 
 /** Изчаква страницата да се зареди и лоудингът да свърши, за да не им пречи. */
 function whenIdle(run: () => void) {
-  const go = () => setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(run, { timeout: 1500 }) : run()), document.documentElement.classList.contains("intro") ? Math.max(0, 1900 - performance.now()) : 0);
+  const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(run, { timeout: 1500 }) : setTimeout(run));
+  const go = () => (document.documentElement.classList.contains("intro") ? addEventListener("intro-end", idle, { once: true }) : idle());
   if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
 }
 
