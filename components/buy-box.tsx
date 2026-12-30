@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { euro } from "@/lib/format";
+import { tint } from "@/lib/resins";
 import type { Product } from "@/lib/types";
 import { Stepper, useCart } from "./cart";
 
@@ -28,7 +29,7 @@ export function BuyBox({ product: p }: { product: Product }) {
           <div className="mt-3 flex flex-wrap gap-2.5">{p.variants.map((x) => {
             const gone = stockOf(x.id) === 0;
             return (
-              <label key={x.id}><input type="radio" name="variant" className="peer sr-only" checked={x.id === variant} onChange={() => { setVariant(x.id); setN(1); }} />
+              <label key={x.id} className="relative"><input type="radio" name="variant" className="peer sr-only" checked={x.id === variant} onChange={() => { setVariant(x.id); setN(1); }} />
                 <span className="flex min-h-12 items-center gap-2.5 rounded-full border border-edge py-1 pl-2.5 pr-4 transition-colors hover:border-glow peer-checked:border-frost peer-checked:bg-deep peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-glow">
                   {x.color && <span className="size-7 rounded-full ring-1 ring-white/25" style={{ background: `radial-gradient(circle at 32% 28%, #fff9, transparent 30%), ${x.color}` }} />}
                   <span className={gone ? "text-mist line-through" : x.color ? "" : "pl-1.5"}>{x.name}</span>{gone && <span className="sr-only">, изчерпан</span>}
@@ -44,11 +45,11 @@ export function BuyBox({ product: p }: { product: Product }) {
       )}
       <div className="mt-8 flex flex-wrap items-center gap-4">
         {left > 1 && <Stepper value={Math.min(n, left)} max={left} label={p.name} onChange={setN} />}
-        <button className="btn btn-main hidden flex-1 md:inline-flex" disabled={!left}>{label}</button>
+        <button className="btn btn-main hidden flex-1 md:inline-flex" style={tint(v?.color)} disabled={!left}>{label}</button>
       </div>
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-4 border-t border-line bg-pit px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:hidden">
         <span className="shrink-0 font-semibold tabular-nums">{euro(price * Math.min(n, left || 1))}</span>
-        <button className="btn btn-main flex-1 px-4!" disabled={!left}>{label}</button>
+        <button className="btn btn-main flex-1 px-4!" style={tint(v?.color)} disabled={!left}>{label}</button>
       </div>
     </form>
   );

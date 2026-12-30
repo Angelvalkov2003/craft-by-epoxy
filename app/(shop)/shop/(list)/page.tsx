@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
+import { Split } from "@/components/split";
 import { ShopFilters } from "@/components/shop-filters";
 import { availableOf, getCatalog } from "@/lib/catalog";
 import { plural } from "@/lib/format";
@@ -31,11 +32,11 @@ export default async function Shop({ searchParams }: PageProps<"/shop">) {
 
   return (
     <div className="wrap pt-10 md:pt-16">
-      <h1 className="text-4xl font-light! md:text-6xl">{category?.name ?? "Магазин"}</h1>
+      <h1 className="text-4xl font-light! md:text-6xl"><Split key={category?.id}>{category?.name ?? "Магазин"}</Split></h1>
       {category?.description && <p className="mt-3 text-mist">{category.description}</p>}
       <ShopFilters categories={categories} total={plural(list.length, "изделие", "изделия")} />
       {list.length ? (
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">{list.map((p, i) => <ProductCard key={p.id} product={p} eager={i < 2} />)}</div>
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">{list.map((p, i) => <ProductCard key={p.id} product={p} eager={i < 2} className={i < 6 ? "card-in" : "rise"} style={{ "--i": i } as React.CSSProperties} />)}</div>
       ) : (
         <div className="panel mt-10 px-6 py-16 text-center">
           <h2 className="text-2xl">Няма такова изделие</h2>

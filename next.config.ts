@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   experimental: { viewTransition: true, serverActions: { bodySizeLimit: "4mb" } },
   images: {
     qualities: [75, 85],
+    minimumCacheTTL: 2678400, // 31 дни: адресът на качена снимка се сменя, когато се смени снимката
     remotePatterns: [
       ...(cloud ? [{ protocol: "https" as const, hostname: "res.cloudinary.com", pathname: `/${cloud}/**` }] : []),
       ...(local ? [{ protocol: "http" as const, hostname: "localhost", port: "54330", pathname: "/uploads/**" }] : []),

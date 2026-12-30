@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useRef, useState, ViewTransition } from "react";
+import { GALLERY_IMAGE } from "@/lib/gallery-image";
 import type { ProductImage } from "@/lib/types";
 import { CloseIcon } from "./icons";
 
@@ -13,7 +14,7 @@ export function Gallery({ images, name, slug }: { images: ProductImage[]; name: 
       <ViewTransition name={`product-${slug}`} share="morph" default="none">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-deep">
           {image && <button type="button" className="absolute inset-0 cursor-zoom-in" aria-label="Увеличи снимката" onClick={() => zoom.current?.showModal()}>
-            <Image src={image.url} alt={image.alt || name} fill preload={i === 0} quality={85} sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+            <Image src={image.url} alt={image.alt || name} fill preload={i === 0} {...GALLERY_IMAGE} className="object-cover" />
           </button>}
         </div>
       </ViewTransition>

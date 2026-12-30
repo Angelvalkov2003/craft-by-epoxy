@@ -1,6 +1,7 @@
 "use client";
 import { startTransition, useEffect, useRef, useState } from "react";
 import { sendInquiry } from "@/app/actions/shop";
+import { RESINS, tint } from "@/lib/resins";
 import { shrinkImage } from "@/lib/shrink-image";
 import { Field } from "./field";
 import { useForm } from "./use-form";
@@ -10,6 +11,8 @@ const KINDS = ["Шах или дъска", "Надпис или име", "За �
 export function InquiryForm({ color, occasion }: { color: string; occasion: string }) {
   const { state, pending, run } = useForm(sendInquiry);
   const [files, setFiles] = useState<{ blob: Blob; url: string }[]>([]);
+  const [wish, setWish] = useState(color);
+  const resin = RESINS.find((r) => wish.toLowerCase().includes(r.name.toLowerCase()));
   const [note, setNote] = useState("");
   const done = useRef<HTMLDivElement>(null);
   const err = state?.fields ?? {};
@@ -35,10 +38,10 @@ export function InquiryForm({ color, occasion }: { color: string; occasion: stri
 
   if (state?.ok) return <div ref={done} tabIndex={-1} className="panel p-8 sm:p-12" role="status"><h2 className="text-3xl">Получихме идеята ти</h2><p className="mt-4 text-lg text-mist">Ще ти пишем на имейла с предложение за цена и срок.</p></div>;
   return (
-    <form onSubmit={submit} noValidate className="panel p-6 sm:p-10">
+    <form onSubmit={submit} onInput={(e) => { const t = e.target as HTMLInputElement; if (t.name === "colors") setWish(t.value); }} noValidate className="panel p-6 sm:p-10">
       <div className="absolute -left-[9999px]" aria-hidden="true"><label>Не попълвай<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <fieldset><legend className="font-medium">Какво да направим?</legend>
-        <div className="mt-3 flex flex-wrap gap-2.5">{KINDS.map((k) => <label key={k}><input type="radio" name="kind" value={k} className="peer sr-only" /><span className="flex min-h-11 items-center rounded-full border border-edge px-4 transition-colors hover:border-glow peer-checked:border-frost peer-checked:bg-frost peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-glow">{k}</span></label>)}</div>
+        <div className="mt-3 flex flex-wrap gap-2.5">{KINDS.map((k) => <label key={k} className="relative"><input type="radio" name="kind" value={k} className="peer sr-only" /><span className="flex min-h-11 items-center rounded-full border border-edge px-4 transition-colors hover:border-glow peer-checked:border-frost peer-checked:bg-frost peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-glow">{k}</span></label>)}</div>
         {err.kind && <p className="mt-2 text-sm text-alarm">{err.kind}</p>}
       </fieldset>
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -64,7 +67,7 @@ export function InquiryForm({ color, occasion }: { color: string; occasion: stri
         <Field label="Телефон (по желание)" name="phone" type="tel" autoComplete="tel" error={err.phone} />
       </div>
       {state?.error && <p role="alert" className="mt-6 rounded-xl bg-[#3a1015] px-4 py-3 text-[#ffd3d3]">{state.error}</p>}
-      <button className="btn btn-main mt-8 w-full sm:w-auto" disabled={pending}>{pending ? "Изпращаме…" : "Изпрати запитването"}</button>
+      <button className="btn btn-main mt-8 w-full sm:w-auto" style={tint(resin?.colors[1])} disabled={pending}>{pending ? "Изпращаме…" : "Изпрати запитването"}</button>
     </form>
   );
 }

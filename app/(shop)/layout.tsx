@@ -4,6 +4,7 @@ import { CartProvider } from "@/components/cart";
 import { Header } from "@/components/header";
 import { InstagramIcon } from "@/components/icons";
 import { Intro } from "@/components/intro";
+import { NavLoader } from "@/components/nav-loader";
 import { getCatalog, getSettings } from "@/lib/catalog";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
@@ -12,9 +13,10 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   return (
     <CartProvider>
       <Intro />
+      <NavLoader />
       <a href="#main" className="btn btn-main fixed left-4 top-3 z-50 -translate-y-24 focus:translate-y-0">Към съдържанието</a>
       <Header announcement={settings.announcement} />
-      <main id="main" className="flex-1">{children}</main>
+      <main id="main" className="flex-1 overflow-x-clip">{children}</main>
       <footer className="mt-28 border-t border-line bg-pit">
         <div className="wrap grid gap-12 py-16 md:grid-cols-[1.6fr_1fr_1fr]">
           <div>

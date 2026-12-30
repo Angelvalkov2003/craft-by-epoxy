@@ -39,7 +39,7 @@ export function ShopFilters({ categories, total }: { categories: Category[]; tot
         <legend className="sr-only">Категория</legend>
         <div className="-mx-5 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
           {[{ slug: "", name: "Всички" }, ...categories].map((c) => (
-            <label key={c.slug} className="shrink-0"><input type="radio" name="category" value={c.slug} className="peer sr-only" defaultChecked={get("category") === c.slug} onChange={(e) => apply(e.currentTarget.form!)} /><span className={pill}>{c.name}</span></label>
+            <label key={c.slug} className="relative shrink-0"><input type="radio" name="category" value={c.slug} className="peer sr-only" defaultChecked={get("category") === c.slug} onChange={(e) => apply(e.currentTarget.form!)} /><span className={pill}>{c.name}</span></label>
           ))}
         </div>
       </fieldset>
